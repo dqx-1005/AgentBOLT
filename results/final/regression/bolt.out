@@ -1,0 +1,15 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 24023f85cc3d0ec5404fcdb9a395db9169c85165
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: 0 out of 15 functions in the binary (0.0%) have non-empty execution profile
+BOLT-INFO: 2 instructions were shortened
+BOLT-INFO: removed 3 empty blocks
+BOLT-INFO: Peephole: 0 double jumps patched.
+BOLT-INFO: Peephole: 0 tail call traps inserted.
+BOLT-INFO: Peephole: 0 useless conditional branches removed.
+BOLT-INFO: Peephole: 4 redundant register moves removed.
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x800588

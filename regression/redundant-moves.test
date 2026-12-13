@@ -1,0 +1,27 @@
+## A 32-bit self-move is removable only when the upper 32 bits are already
+## known to be zero. movzbl zero-extends ESI, so the self-move on that path is
+## redundant; after a movabs into RSI it is required and must stay.
+RUN: %clangxx %cxxflags -no-pie -Wl,-q %S/Inputs/redundant_moves.cpp -o %t.exe
+RUN: llvm-bolt %t.exe -o %t.bolt --eliminate-redundant-moves 2>&1 | FileCheck %s --check-prefix=CHECK-BOLT
+RUN: llvm-objdump -d --no-show-raw-insn --disassemble-symbols=positive_path %t.bolt | FileCheck %s --check-prefix=POS
+RUN: llvm-objdump -d --no-show-raw-insn --disassemble-symbols=negative_path %t.bolt | FileCheck %s --check-prefix=NEG
+RUN: llvm-objdump -d --no-show-raw-insn --disassemble-symbols=move8,move16,move64 %t.bolt | FileCheck %s --check-prefix=WIDTH
+RUN: llvm-objdump -d --no-show-raw-insn --disassemble-symbols=cmov_path %t.bolt | FileCheck %s --check-prefix=CMOV
+
+CHECK-BOLT: BOLT-INFO: Peephole: 4 redundant register moves removed.
+
+POS: <positive_path>:
+POS-NOT: movl %esi, %esi
+
+NEG: <negative_path>:
+NEG: movl %esi, %esi
+
+WIDTH: <move8>:
+WIDTH-NOT: movb %sil, %sil
+WIDTH: <move16>:
+WIDTH-NOT: movw %si, %si
+WIDTH: <move64>:
+WIDTH-NOT: movq %rsi, %rsi
+
+CMOV: <cmov_path>:
+CMOV: movl %esi, %esi

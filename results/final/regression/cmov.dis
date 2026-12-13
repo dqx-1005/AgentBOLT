@@ -1,0 +1,21 @@
+
+/tmp/regression_final2/test.bolt:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000008001c0 <cmov_path>:
+  8001c0:      	pushq	%rbp
+  8001c1:      	movq	%rsp, %rbp
+  8001c4:      	movq	%rdi, -0x8(%rbp)
+  8001c8:      	movq	-0x8(%rbp), %rax
+  8001cc:      	movabsq	$0x123456789abcdef0, %rsi # imm = 0x123456789ABCDEF0
+  8001d6:      	testl	%eax, %eax
+  8001d8:      	cmovnel	%eax, %esi
+  8001db:      	movl	%esi, %esi
+  8001dd:      	movq	%rsi, %rax
+  8001e0:      	movq	%rax, -0x10(%rbp)
+  8001e4:      	movq	-0x10(%rbp), %rax
+  8001e8:      	popq	%rbp
+  8001e9:      	retq
+  8001ea:      	nopw	%cs:(%rax,%rax)
+  8001f9:      	nopl	(%rax)

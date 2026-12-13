@@ -1,0 +1,37 @@
+
+/tmp/regression_final2/test.bolt:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+000000000080015e <move8>:
+  80015e:      	pushq	%rbp
+  80015f:      	movq	%rsp, %rbp
+  800162:      	movq	%rdi, -0x8(%rbp)
+  800166:      	movq	-0x8(%rbp), %rax
+  80016a:      	movq	%rax, -0x8(%rbp)
+  80016e:      	movq	-0x8(%rbp), %rax
+  800172:      	popq	%rbp
+  800173:      	retq
+  800174:      	nopw	%cs:(%rax,%rax)
+
+0000000000800180 <move16>:
+  800180:      	pushq	%rbp
+  800181:      	movq	%rsp, %rbp
+  800184:      	movq	%rdi, -0x8(%rbp)
+  800188:      	movq	-0x8(%rbp), %rax
+  80018c:      	movq	%rax, -0x8(%rbp)
+  800190:      	movq	-0x8(%rbp), %rax
+  800194:      	popq	%rbp
+  800195:      	retq
+
+0000000000800196 <move64>:
+  800196:      	pushq	%rbp
+  800197:      	movq	%rsp, %rbp
+  80019a:      	movq	%rdi, -0x8(%rbp)
+  80019e:      	movq	-0x8(%rbp), %rax
+  8001a2:      	movq	%rax, -0x8(%rbp)
+  8001a6:      	movq	-0x8(%rbp), %rax
+  8001aa:      	popq	%rbp
+  8001ab:      	retq
+  8001ac:      	nopw	%cs:(%rax,%rax)
+  8001bb:      	nopl	(%rax,%rax)

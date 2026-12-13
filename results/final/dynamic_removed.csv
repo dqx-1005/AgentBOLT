@@ -1,0 +1,7 @@
+workload,reference,mean_total_delta,per_unit,unit,sd_total
+redundant_move,Baseline,-50033765.1,-0.250169,loop iterations,24631.0
+redundant_move,Disabled,-50019600.4,-0.250098,loop iterations,40278.2
+detokenizer,Baseline,-652289.2,-1.304579,detokenize calls,221557.5
+detokenizer,Disabled,-591892.9,-1.183786,detokenize calls,236067.3
+compute,Baseline,-8595.0,-0.343798,compute iterations,61847.7
+compute,Disabled,-23292.0,-0.931682,compute iterations,120874.8

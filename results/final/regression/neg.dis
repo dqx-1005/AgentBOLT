@@ -1,0 +1,16 @@
+
+/tmp/regression_final2/test.bolt:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000800140 <negative_path>:
+  800140:      	pushq	%rbp
+  800141:      	movq	%rsp, %rbp
+  800144:      	movabsq	$0x123456789abcdef0, %rsi # imm = 0x123456789ABCDEF0
+  80014e:      	movl	%esi, %esi
+  800150:      	movq	%rsi, %rax
+  800153:      	movq	%rax, -0x8(%rbp)
+  800157:      	movq	-0x8(%rbp), %rax
+  80015b:      	popq	%rbp
+  80015c:      	retq
+  80015d:      	nop
