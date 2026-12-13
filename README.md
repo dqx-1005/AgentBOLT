@@ -66,7 +66,7 @@ llvm-bolt input -o output -peepholes=none --eliminate-redundant-moves
 
 ### 3.1 镜像交付形式
 
-实验环境以 Docker 镜像归档 `agentbolt-final.tar.gz` 提供，归档采用 `docker save` 格式并经 gzip 压缩。代码仓库及镜像归档通过 GitHub 链接或网盘链接交付；使用 GitHub 时，镜像归档可作为 Release 附件提供。
+实验环境以 Docker 镜像归档 `agentbolt-final.tar.gz` 提供，归档采用 `docker save` 格式并经 gzip 压缩。
 
 | 项目     | 配置                           |
 | -------- | ------------------------------ |
